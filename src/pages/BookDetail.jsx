@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Link, useParams, Navigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowLeft, BookOpen, Brain, Layers, Quote, CheckCircle2, Circle } from 'lucide-react'
+import { ArrowLeft, BookOpen, Brain, Layers, Quote, CheckCircle2, Circle, BookMarked, FileText, Globe, Library } from 'lucide-react'
+import { READING, BORROW_NOTE } from '../data/reading.js'
 import { getBookBySlug } from '../data/books/index.js'
 import { useReadBooks } from '../hooks/useReadBooks.js'
 import Quiz from '../components/Quiz.jsx'
@@ -28,8 +29,75 @@ function Section({ number, title, children }) {
   )
 }
 
+function useBookmark(slug) {
+  const key = 'knihy-zalozka-' + slug
+  const [mark, setMark] = useState(() => {
+    try { return JSON.parse(localStorage.getItem(key)) || { page: '', note: '' } } catch { return { page: '', note: '' } }
+  })
+  const update = (patch) => {
+    const next = { ...mark, ...patch }
+    setMark(next)
+    try { localStorage.setItem(key, JSON.stringify(next)) } catch { /* nic */ }
+  }
+  return [mark, update]
+}
+
+function ReadTab({ book }) {
+  const r = READING[book.slug]
+  const [mark, setMark] = useBookmark(book.slug)
+  const btn = 'flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-medium transition-colors'
+  return (
+    <div className="mt-8 flex flex-col gap-5">
+      <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-7">
+        <h2 className="flex items-center gap-2 font-medium text-white"><BookMarked className="h-5 w-5 text-fuchsia-300" />Celé dílo ke čtení</h2>
+        {r ? (
+          <>
+            <p className="mt-3 text-sm leading-relaxed text-gray-400">
+              Ověřená e-kniha zdarma od: <span className="text-gray-200">{r.source}</span>. {r.note}
+            </p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              {r.html && (
+                <a href={r.html} target="_blank" rel="noopener noreferrer" className={`${btn} bg-gradient-to-r from-fuchsia-500 to-amber-400 text-black`}>
+                  <Globe className="h-4 w-4" />Číst v prohlížeči
+                </a>
+              )}
+              {r.pdf && (
+                <a href={r.pdf} target="_blank" rel="noopener noreferrer" className={`${btn} ${r.html ? 'border border-white/15 text-gray-200 hover:border-white/30' : 'bg-gradient-to-r from-fuchsia-500 to-amber-400 text-black'}`}>
+                  <FileText className="h-4 w-4" />{r.html ? 'PDF' : 'Otevřít knihu (PDF)'}
+                </a>
+              )}
+              {r.page && (
+                <a href={r.page} target="_blank" rel="noopener noreferrer" className={`${btn} bg-gradient-to-r from-fuchsia-500 to-amber-400 text-black`}>
+                  <Library className="h-4 w-4" />Otevřít e-knihu v knihovně
+                </a>
+              )}
+            </div>
+          </>
+        ) : (
+          <p className="mt-3 text-sm leading-relaxed text-gray-400">{BORROW_NOTE}</p>
+        )}
+      </section>
+
+      <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-7">
+        <h2 className="font-medium text-white">Moje záložka</h2>
+        <p className="mt-1 text-sm text-gray-500">Ukládá se jen u tebe v prohlížeči.</p>
+        <label className="mt-4 block text-sm text-gray-400" htmlFor="bm-page">Jsem na straně</label>
+        <input id="bm-page" type="number" min="0" inputMode="numeric" value={mark.page}
+          onChange={(e) => setMark({ page: e.target.value })}
+          className="mt-1 w-32 rounded-xl border border-white/10 bg-black/30 px-3 py-2 text-white outline-none focus:border-fuchsia-400/60" />
+        <label className="mt-4 block text-sm text-gray-400" htmlFor="bm-note">Poznámky při čtení</label>
+        <textarea id="bm-note" rows={5} value={mark.note}
+          onChange={(e) => setMark({ note: e.target.value })}
+          placeholder="Postavy, citáty, co mě zaujalo…"
+          className="mt-1 w-full rounded-xl border border-white/10 bg-black/30 px-3 py-2 text-sm text-white outline-none focus:border-fuchsia-400/60" />
+      </section>
+    </div>
+  )
+}
+
 const TABS = [
   { id: 'rozbor', label: 'Rozbor', icon: BookOpen },
+  { id: 'cist', label: 'Číst', icon: BookMarked },
   { id: 'kviz', label: 'Kvíz', icon: Brain },
   { id: 'karticky', label: 'Kartičky', icon: Layers },
 ]
@@ -109,6 +177,8 @@ export default function BookDetail() {
             </button>
           ))}
         </div>
+
+        {tab === 'cist' && <ReadTab book={book} />}
 
         {tab === 'rozbor' && (
           <div className="mt-8 flex flex-col gap-5">
