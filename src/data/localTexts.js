@@ -123,7 +123,7 @@ export async function pdfToBook(file, onProgress) {
     const roman = /^[IVX]{1,5}\.?$/.test(s) && bigGap
     const isHead = roman || (l.size >= body * 1.25 || (caps && (l.bold || (!drama && bigGap)))) && s.length < 80
     if (isHead) {
-      if (cur && !cur.paras.length && !para && prev === 'h') cur.title += ' ' + s
+      if (cur && !cur.paras.length && !para && prev === 'h' && (cur.title + s).length < 50) cur.title += ' ' + s
       else newSec(s)
       prev = 'h'; continue
     }
