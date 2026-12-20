@@ -29,8 +29,17 @@ function useStored(key, init) {
 }
 
 // Odstavec s vyznačenými podtrženími
-function Para({ id, text, marks, color }) {
+const SPEAKER = /^([A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ0-9][A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ0-9 ,’'-]{1,40}?)(?=[.:]|\s\(|\s*$)/
+
+function Para({ id, text, marks, color, drama }) {
+  if (text.startsWith('## ')) return <h3 data-p={id} className="reader-sub">{text.slice(3)}</h3>
+  if (text === '*') return <p data-p={id} style={{ textAlign: 'center' }}>*</p>
   const own = marks.filter((m) => m.p === id)
+  const sp = drama && text.match(SPEAKER)
+  if (sp && sp[1].replace(/[^A-ZÁ-Ž]/g, '').length >= 2 && !own.length) {
+    return <p data-p={id}><b className="reader-speaker">{sp[1]}</b>{text.slice(sp[1].length)}</p>
+  }
+  if (text.startsWith('Pozn. ')) return <p data-p={id} style={{ fontSize: '.85em', opacity: .75 }}>{text}</p>
   if (!own.length) return <p data-p={id}>{text}</p>
   const parts = []
   let rest = text
@@ -250,7 +259,7 @@ export default function Reader() {
                 <section key={i} data-s={i}>
                   {s.title && <h2 style={{ fontSize: '1.15em', fontWeight: 700, margin: '1.6em 0 .8em', breakAfter: 'avoid' }}>{s.title}</h2>}
                   {s.paras.map((t, j) => (
-                    <Para key={j} id={`${i}-${j}`} text={t} marks={marks} color={th.mark} />
+                    <Para key={j} id={`${i}-${j}`} text={t} marks={marks} color={th.mark} drama={data.drama} />
                   ))}
                 </section>
               ))}

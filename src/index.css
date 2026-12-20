@@ -35,6 +35,8 @@ body {
 .reader-cols{transition:transform .32s cubic-bezier(.3,.8,.3,1);will-change:transform}
 .reader-cols p{margin:0 0 .85em;white-space:pre-line;orphans:2;widows:2}
 .reader-cols h2{break-after:avoid}
+.reader-cols .reader-sub{font-size:.8em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin:1.4em 0 .6em;break-after:avoid}
+.reader-speaker{font-weight:700;letter-spacing:.02em}
 .reader-turn-next{animation:readerNext .32s ease-out}
 .reader-turn-prev{animation:readerPrev .32s ease-out}
 @keyframes readerNext{from{filter:brightness(.92)}}
