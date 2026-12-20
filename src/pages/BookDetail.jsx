@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import { ArrowLeft, BookOpen, Brain, Layers, Quote, CheckCircle2, Circle, BookMarked, FileText, Globe, Library } from 'lucide-react'
 import { READING, BORROW_NOTE } from '../data/reading.js'
 import { hasText } from '../data/texts/index.js'
+import { getProgress, ago } from '../data/progress.js'
 import { getBookBySlug } from '../data/books/index.js'
 import { useReadBooks } from '../hooks/useReadBooks.js'
 import Quiz from '../components/Quiz.jsx'
@@ -46,16 +47,23 @@ function useBookmark(slug) {
 function ReadTab({ book }) {
   const r = READING[book.slug]
   const [mark, setMark] = useBookmark(book.slug)
+  const prog = getProgress(book.slug)
   const btn = 'flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-medium transition-colors'
   return (
     <div className="mt-8 flex flex-col gap-5">
       <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-7">
         <h2 className="flex items-center gap-2 font-medium text-white"><BookMarked className="h-5 w-5 text-fuchsia-300" />Celé dílo ke čtení</h2>
-        {hasText(book.slug) && (
-          <Link to={`/knihy/${book.slug}/cist`} className="mt-4 flex items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-fuchsia-500 to-amber-400 px-5 py-4 text-black">
-            <span><span className="block font-semibold">Otevřít virtuální knížku</span><span className="text-sm opacity-80">Listování, záložka, podtrhávání citátů</span></span>
-            <BookOpen className="h-6 w-6" />
-          </Link>
+        <Link to={`/knihy/${book.slug}/cist`} className="mt-4 flex items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-fuchsia-500 to-amber-400 px-5 py-4 text-black">
+          <span>
+            <span className="block font-semibold">{prog ? 'Pokračovat ve čtení' : hasText(book.slug) ? 'Otevřít virtuální knížku' : 'Virtuální knížka z tvého PDF'}</span>
+            <span className="text-sm opacity-80">{prog
+              ? `Skončil jsi na str. ${prog.page} z ${prog.pages} (${prog.pct} %)${prog.section ? ' · ' + prog.section : ''} · ${ago(prog.at)}`
+              : hasText(book.slug) ? 'Listování, záložky, podtrhávání citátů' : 'Nahraješ svoje PDF – zůstane jen v tvém zařízení'}</span>
+          </span>
+          <BookOpen className="h-6 w-6 shrink-0" />
+        </Link>
+        {prog && (
+          <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-gradient-to-r from-fuchsia-500 to-amber-400" style={{ width: `${prog.pct}%` }} /></div>
         )}
         {r ? (
           <>

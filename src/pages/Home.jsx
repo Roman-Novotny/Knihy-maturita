@@ -8,6 +8,8 @@ const fadeUp = {
   show: { opacity: 1, y: 0 },
 }
 
+import ContinueReading from '../components/ContinueReading.jsx'
+
 export default function Home() {
   return (
     <div>
@@ -21,6 +23,7 @@ export default function Home() {
           }}
         />
         <div className="mx-auto max-w-4xl text-center">
+          <ContinueReading className="mx-auto mb-8 max-w-xl" />
           <motion.div
             initial="hidden"
             animate="show"

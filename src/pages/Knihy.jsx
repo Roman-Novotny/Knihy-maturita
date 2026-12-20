@@ -4,6 +4,8 @@ import { BookOpen, ArrowRight, CheckCircle2, Circle, BookMarked } from 'lucide-r
 import { READING } from '../data/reading.js'
 import { BOOKS } from '../data/books/index.js'
 import { useReadBooks } from '../hooks/useReadBooks.js'
+import ContinueReading from '../components/ContinueReading.jsx'
+import { getProgress } from '../data/progress.js'
 
 export default function Knihy() {
   const { isRead, toggleRead } = useReadBooks()
@@ -17,6 +19,8 @@ export default function Knihy() {
             Postupně přibývající rozbory literárních děl k maturitě z českého jazyka a literatury.
           </p>
         </div>
+
+        <ContinueReading className="mx-auto mt-8 max-w-xl" />
 
         <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {BOOKS.map((book, i) => (
@@ -57,6 +61,12 @@ export default function Knihy() {
                   {book.author} · {book.year}
                 </p>
                 <p className="mt-3 text-sm text-gray-500">{book.basics.literaryGenre}</p>
+                {getProgress(book.slug) && (
+                  <div className="mt-3">
+                    <div className="text-xs text-fuchsia-200/80">Rozečteno · str. {getProgress(book.slug).page} z {getProgress(book.slug).pages}</div>
+                    <div className="mt-1 h-1 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-gradient-to-r from-fuchsia-500 to-amber-400" style={{ width: `${getProgress(book.slug).pct}%` }} /></div>
+                  </div>
+                )}
                 {READING[book.slug] && (
                   <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-emerald-300">
                     <BookMarked className="h-3.5 w-3.5" />Celé dílo zdarma ke čtení
