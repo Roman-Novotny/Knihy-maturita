@@ -8,6 +8,7 @@ import AuthorDetail from './pages/AuthorDetail.jsx'
 import Seznamy from './pages/Seznamy.jsx'
 import ListDetail from './pages/ListDetail.jsx'
 import OProjektu from './pages/OProjektu.jsx'
+import Reader from './pages/Reader.jsx'
 
 export default function App() {
   return (
@@ -16,6 +17,7 @@ export default function App() {
         <Route index element={<Home />} />
         <Route path="knihy" element={<Knihy />} />
         <Route path="knihy/:slug" element={<BookDetail />} />
+        <Route path="knihy/:slug/cist" element={<Reader />} />
         <Route path="autori" element={<Autori />} />
         <Route path="autori/:slug" element={<AuthorDetail />} />
         <Route path="seznamy" element={<Seznamy />} />

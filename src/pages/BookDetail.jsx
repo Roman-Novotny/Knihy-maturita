@@ -3,6 +3,7 @@ import { Link, useParams, Navigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowLeft, BookOpen, Brain, Layers, Quote, CheckCircle2, Circle, BookMarked, FileText, Globe, Library } from 'lucide-react'
 import { READING, BORROW_NOTE } from '../data/reading.js'
+import { hasText } from '../data/texts/index.js'
 import { getBookBySlug } from '../data/books/index.js'
 import { useReadBooks } from '../hooks/useReadBooks.js'
 import Quiz from '../components/Quiz.jsx'
@@ -50,6 +51,12 @@ function ReadTab({ book }) {
     <div className="mt-8 flex flex-col gap-5">
       <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-7">
         <h2 className="flex items-center gap-2 font-medium text-white"><BookMarked className="h-5 w-5 text-fuchsia-300" />Celé dílo ke čtení</h2>
+        {hasText(book.slug) && (
+          <Link to={`/knihy/${book.slug}/cist`} className="mt-4 flex items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-fuchsia-500 to-amber-400 px-5 py-4 text-black">
+            <span><span className="block font-semibold">Otevřít virtuální knížku</span><span className="text-sm opacity-80">Listování, záložka, podtrhávání citátů</span></span>
+            <BookOpen className="h-6 w-6" />
+          </Link>
+        )}
         {r ? (
           <>
             <p className="mt-3 text-sm leading-relaxed text-gray-400">

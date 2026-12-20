@@ -30,3 +30,13 @@ body {
   background-clip: text;
   color: transparent;
 }
+
+/* virtuální knížka */
+.reader-cols{transition:transform .32s cubic-bezier(.3,.8,.3,1);will-change:transform}
+.reader-cols p{margin:0 0 .85em;white-space:pre-line;orphans:2;widows:2}
+.reader-cols h2{break-after:avoid}
+.reader-turn-next{animation:readerNext .32s ease-out}
+.reader-turn-prev{animation:readerPrev .32s ease-out}
+@keyframes readerNext{from{filter:brightness(.92)}}
+@keyframes readerPrev{from{filter:brightness(.92)}}
+@media (prefers-reduced-motion: reduce){.reader-cols{transition:none}.reader-turn-next,.reader-turn-prev{animation:none}}
