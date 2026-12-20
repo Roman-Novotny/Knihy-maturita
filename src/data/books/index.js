@@ -1,21 +1,36 @@
-import { malyPrinc } from './malyPrinc.js'
-import { petrALucie } from './petrALucie.js'
-import { rur } from './rur.js'
+// Vlastní seznam 20 děl k ústní maturitě z češtiny (SPŠ Ostrov, 2026/2027)
+
+// Světová a česká literatura do konce 18. století
+import { lakomec } from './lakomec.js'
+import { coBuhClovek } from './coBuhClovek.js'
+// Světová a česká literatura 19. století
+import { revizor } from './revizor.js'
+import { jamaAKyvadlo } from './jamaAKyvadlo.js'
+import { kulicka } from './kulicka.js'
+import { kytice } from './kytice.js'
+import { tyrolskeElegie } from './tyrolskeElegie.js'
+import { marysa } from './marysa.js'
+import { kralLavra } from './kralLavra.js'
+// Světová literatura 20. a 21. století
 import { farmaZvirat } from './farmaZvirat.js'
 import { starecAMore } from './starecAMore.js'
-import { lakomec } from './lakomec.js'
-import { revizor } from './revizor.js'
-import { valkaSMloky } from './valkaSMloky.js'
-import { krysar } from './krysar.js'
+import { petrALucie } from './petrALucie.js'
+import { malyPrinc } from './malyPrinc.js'
+import { oMysichALidech } from './oMysichALidech.js'
+// Česká literatura 20. a 21. století
+import { rur } from './rur.js'
+import { matka } from './matka.js'
 import { audience } from './audience.js'
-import { kytice } from './kytice.js'
-import { cirkusHumberto } from './cirkusHumberto.js'
-import { smrtKrasnychSrncu } from './smrtKrasnychSrncu.js'
-import { marysa } from './marysa.js'
-import { romeoAJulie } from './romeoAJulie.js'
+import { promena } from './promena.js'
 import { ostreSledovaneVlaky } from './ostreSledovaneVlaky.js'
+import { vysetrovaniZtratyTridniKnihy } from './vysetrovaniZtratyTridniKnihy.js'
 
-export const BOOKS = [malyPrinc, petrALucie, rur, farmaZvirat, starecAMore, lakomec, revizor, valkaSMloky, krysar, audience, kytice, cirkusHumberto, smrtKrasnychSrncu, marysa, romeoAJulie, ostreSledovaneVlaky]
+export const BOOKS = [
+  lakomec, coBuhClovek,
+  revizor, jamaAKyvadlo, kulicka, kytice, tyrolskeElegie, marysa, kralLavra,
+  farmaZvirat, starecAMore, petrALucie, malyPrinc, oMysichALidech,
+  rur, matka, audience, promena, ostreSledovaneVlaky, vysetrovaniZtratyTridniKnihy,
+]
 
 export function getBookBySlug(slug) {
   return BOOKS.find((book) => book.slug === slug)
